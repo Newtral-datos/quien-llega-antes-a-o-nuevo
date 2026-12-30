@@ -2,7 +2,7 @@
   "anio": 2027,
   "tmin": -780,
   "tmax": 720,
-  "total": 111,
+  "total": 112,
   "referencia": "Europe/Madrid",
   "medianoche_utc": "2026-12-31T23:00:00Z",
   "instantes": [
@@ -19,7 +19,8 @@
       "ciudades": [
         "Apia",
         "Auckland",
-        "Nuku'alofa"
+        "Nuku'alofa",
+        "Wellington"
       ]
     },
     {
