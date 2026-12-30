@@ -4,9 +4,15 @@
   --text: #0b0b0b;
   --text-secondary: #52514e;
   --text-muted: #898781;
-  --bg: #f9f9f7;
-  --surface: #fcfcfb;
-  --border: #e1e0d9;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  /* El filete también se desatempera: un borde beige sobre blanco se ve
+     amarillento, que es justo lo que había que quitar. */
+  --border: #e4e4e4;
+  /* Los botones iban con el color de fondo, que antes era un punto más oscuro
+     que la tarjeta. Con todo en blanco se quedaban sin cuerpo, así que su
+     relleno pasa a tener ficha propia. */
+  --control: #f4f4f4;
   --accent: #0e8162;
   --accent-bg: rgba(1, 243, 179, 0.14);
   --accent-border: rgba(1, 243, 179, 0.6);
@@ -23,6 +29,7 @@
     --text-muted: #898781;
     --bg: #0d0d0d;
     --surface: #1a1a19;
+    --control: #0d0d0d;
     --border: #2c2c2a;
     --accent: #01f3b3;
     --accent-bg: rgba(1, 243, 179, 0.15);
@@ -1016,7 +1023,7 @@ main#map {
   font-size: 12px;
   line-height: 1;
   color: var(--text);
-  background: var(--bg);
+  background: var(--control);
   border: 1px solid var(--border);
   cursor: pointer;
   transition: background 120ms ease, border-color 120ms ease;
@@ -1255,7 +1262,7 @@ main#map {
   font-family: inherit;
   font-size: 12px;
   color: var(--text-secondary);
-  background: var(--bg);
+  background: var(--control);
   border: 1px solid var(--border);
   cursor: pointer;
   transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
