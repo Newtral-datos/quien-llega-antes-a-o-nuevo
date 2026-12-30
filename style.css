@@ -1433,70 +1433,102 @@ main#map {
 
 /* En móvil la tarjeta comparte pantalla con el mapa, así que encoge: el mando
    tiene que caber sin tapar la mitad del mundo. Se recorta todo un escalón
-   (reloj, botón, rótulo, separaciones) sin quitar ningún control. */
+   (reloj, botón, rótulo, separaciones) sin quitar ningún control, y la fila de
+   velocidad sube al hueco que deja el contador al ocultarse: en 375×667 esa
+   fila propia costaba 35 px de los 667, más que ninguna otra cosa de aquí. */
 @media (max-width: 560px) {
   .tiempo {
     left: 8px;
     right: 8px;
     bottom: 8px;
-    padding: 9px 11px 8px;
+    padding: 8px 10px 7px;
     border-top-width: 2px;
-  }
-
-  .tiempo__contador {
-    display: none; /* el rótulo ya dice lo que pasa; el ancho manda */
+    /* Rejilla de tres filas: reloj + velocidad arriba, eje y rótulo a lo ancho. */
+    display: grid;
+    grid-template-columns: auto auto;
+    column-gap: 8px;
+    align-items: center;
   }
 
   .tiempo__cabecera {
-    gap: 10px;
+    grid-area: 1 / 1;
+    gap: 9px;
+  }
+
+  .tiempo__velocidad {
+    grid-area: 1 / 2;
+    justify-self: end;
+    /* Ya no es una fila aparte: sin filete ni separaciones propias. */
+    margin: 0;
+    padding: 0;
+    border-top: 0;
+    gap: 4px;
+  }
+
+  .tiempo__contador,
+  /* Tres botones con su nombre no necesitan que les pongan título. */
+  .tiempo__velocidad-label {
+    display: none; /* el rótulo ya dice lo que pasa; el ancho manda */
   }
 
   .tiempo__play {
-    width: 32px;
-    height: 32px;
+    width: 30px;
+    height: 30px;
     font-size: 10px;
   }
 
   .tiempo__hora {
-    font-size: 21px;
-    letter-spacing: -0.8px;
+    font-size: 19px;
+    letter-spacing: -0.7px;
   }
 
   .tiempo__contexto {
-    font-size: 10px;
+    font-size: 9.5px;
+    letter-spacing: 0.3px;
   }
 
   /* El eje pierde alto por arriba (marcas más bajas), no por el slider: ese
      tiene que seguir siendo un blanco de 20 px para el dedo. */
   .eje {
-    height: 40px;
-    margin: 9px 0 2px;
+    grid-area: 2 / 1 / 3 / 3;
+    height: 37px;
+    margin: 8px 0 2px;
   }
 
   .eje__marcas {
-    height: 14px;
+    height: 11px;
+  }
+
+  .eje__espana-texto {
+    font-size: 9px;
   }
 
   .tiempo__rotulo {
-    margin-top: 4px;
-    font-size: 12px;
+    grid-area: 3 / 1 / 4 / 3;
+    margin-top: 3px;
+    font-size: 11.5px;
+    line-height: 1.3;
     /* Sigue reservando dos líneas, pero las de este cuerpo: si se deja la
        altura de escritorio sobra un hueco en blanco. */
-    min-height: 2.5em;
+    min-height: 2.3em;
+  }
+
+  .vel-btn {
+    padding: 3px 7px;
+    font-size: 10.5px;
+  }
+}
+
+/* Por debajo de ~350 px el reloj y los tres botones ya no caben en la misma
+   fila, así que la velocidad vuelve a bajar a su propia línea. */
+@media (max-width: 349px) {
+  .tiempo {
+    display: block;
   }
 
   .tiempo__velocidad {
     margin-top: 5px;
-    padding-top: 7px;
-    gap: 5px;
-  }
-
-  .tiempo__velocidad-label {
-    font-size: 10px;
-  }
-
-  .vel-btn {
-    padding: 3px 8px;
-    font-size: 11px;
+    padding-top: 6px;
+    border-top: 1px solid var(--border);
   }
 }

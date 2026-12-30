@@ -171,8 +171,8 @@ function dibujarEje() {
     .map((i) => {
       // En móvil el eje es más bajo (ver style.css), así que las marcas se
       // escalan con él: si no, el pico se sale de su caja.
-      const base = esMovil ? 4 : 5;
-      const escala = esMovil ? 9 : 13;
+      const base = esMovil ? 3.5 : 5;
+      const escala = esMovil ? 7.5 : 13;
       const alto = base + escala * Math.sqrt(i.ciudades.length / maximo);
       return `<span class="eje__marca" style="left:${pct(i.t)}%;height:${alto.toFixed(1)}px"
                 data-t="${i.t}"></span>`;
@@ -391,10 +391,7 @@ async function main() {
           type: "raster",
           tiles: [BASEMAP_URL],
           tileSize: 256,
-          attribution:
-            "Tiles &copy; Esri · Ciudades: 100 mayores aglomeraciones (ONU, WUP 2025) " +
-            "más once del Pacífico y Australia, añadidas por ser las primeras y las " +
-            "últimas en entrar en el año nuevo · Husos horarios: GeoNames",
+          attribution: "Tiles &copy; Esri",
         },
         ciudades: { type: "vector", url: `pmtiles://${urlTiles}` },
         // La recalcula `aplicar()` en cada paso del reloj.
