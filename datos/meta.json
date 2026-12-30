@@ -1,0 +1,271 @@
+{
+  "anio": 2027,
+  "tmin": -780,
+  "tmax": 720,
+  "total": 111,
+  "referencia": "Europe/Madrid",
+  "medianoche_utc": "2026-12-31T23:00:00Z",
+  "instantes": [
+    {
+      "t": -780,
+      "etiqueta": "31 dic 11:00",
+      "ciudades": [
+        "Kiritimati"
+      ]
+    },
+    {
+      "t": -720,
+      "etiqueta": "31 dic 12:00",
+      "ciudades": [
+        "Apia",
+        "Auckland",
+        "Nuku'alofa"
+      ]
+    },
+    {
+      "t": -660,
+      "etiqueta": "31 dic 13:00",
+      "ciudades": [
+        "Suva"
+      ]
+    },
+    {
+      "t": -600,
+      "etiqueta": "31 dic 14:00",
+      "ciudades": [
+        "Melbourne",
+        "Sydney"
+      ]
+    },
+    {
+      "t": -540,
+      "etiqueta": "31 dic 15:00",
+      "ciudades": [
+        "Brisbane"
+      ]
+    },
+    {
+      "t": -480,
+      "etiqueta": "31 dic 16:00",
+      "ciudades": [
+        "Nagoya",
+        "Osaka",
+        "Seoul",
+        "Tokyo"
+      ]
+    },
+    {
+      "t": -420,
+      "etiqueta": "31 dic 17:00",
+      "ciudades": [
+        "Beijing",
+        "Chaozhou",
+        "Chengdu",
+        "Chongqing",
+        "Guangzhou",
+        "Hangzhou",
+        "Harbin",
+        "Hefei",
+        "Hong Kong",
+        "Kuala Lumpur",
+        "Manila",
+        "Nanjing",
+        "Perth",
+        "Shanghai",
+        "Shenyang",
+        "Shenzhen",
+        "Singapore",
+        "Suzhou",
+        "Taipei",
+        "Tianjin",
+        "Wuhan",
+        "Xi'an",
+        "Zhengzhou"
+      ]
+    },
+    {
+      "t": -360,
+      "etiqueta": "31 dic 18:00",
+      "ciudades": [
+        "Bandung",
+        "Bangkok",
+        "Hanoi",
+        "Ho Chi Minh City",
+        "Jakarta",
+        "Surabaya"
+      ]
+    },
+    {
+      "t": -330,
+      "etiqueta": "31 dic 18:30",
+      "ciudades": [
+        "Yangon"
+      ]
+    },
+    {
+      "t": -300,
+      "etiqueta": "31 dic 19:00",
+      "ciudades": [
+        "Chattogram",
+        "Dhaka"
+      ]
+    },
+    {
+      "t": -270,
+      "etiqueta": "31 dic 19:30",
+      "ciudades": [
+        "Ahmedabad",
+        "Bengaluru",
+        "Chennai",
+        "Colombo",
+        "Hajipur",
+        "Hyderabad",
+        "Kanpur",
+        "Kochi",
+        "Kolkata",
+        "Kozhikode",
+        "Lucknow",
+        "Mumbai",
+        "New Delhi",
+        "Pune",
+        "Surat"
+      ]
+    },
+    {
+      "t": -240,
+      "etiqueta": "31 dic 20:00",
+      "ciudades": [
+        "Faisalabad",
+        "Islāmābād",
+        "Karachi",
+        "Lahore"
+      ]
+    },
+    {
+      "t": -210,
+      "etiqueta": "31 dic 20:30",
+      "ciudades": [
+        "Kabul"
+      ]
+    },
+    {
+      "t": -180,
+      "etiqueta": "31 dic 21:00",
+      "ciudades": [
+        "Dubai"
+      ]
+    },
+    {
+      "t": -150,
+      "etiqueta": "31 dic 21:30",
+      "ciudades": [
+        "Mashhad",
+        "Tehran"
+      ]
+    },
+    {
+      "t": -120,
+      "etiqueta": "31 dic 22:00",
+      "ciudades": [
+        "Adis Abeba",
+        "Ammán",
+        "Baghdad",
+        "Damasco",
+        "Dar es Salaam",
+        "Istanbul",
+        "Jeddah",
+        "Kampala",
+        "Mogadiscio",
+        "Moscú",
+        "Nairobi",
+        "Riyadh",
+        "Saint Petersburg"
+      ]
+    },
+    {
+      "t": -60,
+      "etiqueta": "31 dic 23:00",
+      "ciudades": [
+        "Alexandria",
+        "Cape Town",
+        "El Cairo",
+        "Jartum",
+        "Johannesburg"
+      ]
+    },
+    {
+      "t": 0,
+      "etiqueta": "1 ene 00:00",
+      "ciudades": [
+        "Kano",
+        "Kinshasa",
+        "Lagos",
+        "Luanda",
+        "Madrid",
+        "Onitsha",
+        "Paris",
+        "Yaoundé"
+      ]
+    },
+    {
+      "t": 60,
+      "etiqueta": "1 ene 01:00",
+      "ciudades": [
+        "Abidjan",
+        "Accra",
+        "Casablanca",
+        "Kumasi",
+        "London"
+      ]
+    },
+    {
+      "t": 240,
+      "etiqueta": "1 ene 04:00",
+      "ciudades": [
+        "Buenos Aires",
+        "Rio de Janeiro",
+        "Santiago",
+        "São Paulo"
+      ]
+    },
+    {
+      "t": 300,
+      "etiqueta": "1 ene 05:00",
+      "ciudades": [
+        "Santo Domingo"
+      ]
+    },
+    {
+      "t": 360,
+      "etiqueta": "1 ene 06:00",
+      "ciudades": [
+        "Bogotá",
+        "Lima",
+        "New York City",
+        "Toronto"
+      ]
+    },
+    {
+      "t": 420,
+      "etiqueta": "1 ene 07:00",
+      "ciudades": [
+        "Ciudad de México"
+      ]
+    },
+    {
+      "t": 540,
+      "etiqueta": "1 ene 09:00",
+      "ciudades": [
+        "Los Angeles"
+      ]
+    },
+    {
+      "t": 720,
+      "etiqueta": "1 ene 12:00",
+      "ciudades": [
+        "Alofi",
+        "Pago Pago"
+      ]
+    }
+  ]
+}

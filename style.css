@@ -1,0 +1,1442 @@
+:root {
+  color-scheme: light dark;
+
+  --text: #0b0b0b;
+  --text-secondary: #52514e;
+  --text-muted: #898781;
+  --bg: #f9f9f7;
+  --surface: #fcfcfb;
+  --border: #e1e0d9;
+  --accent: #0e8162;
+  --accent-bg: rgba(1, 243, 179, 0.14);
+  --accent-border: rgba(1, 243, 179, 0.6);
+  --brand: #01f3b3; /* color corporativo exacto, igual en claro y oscuro */
+  --shadow: rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #ffffff;
+    --text-secondary: #c3c2b7;
+    --text-muted: #898781;
+    --bg: #0d0d0d;
+    --surface: #1a1a19;
+    --border: #2c2c2a;
+    --accent: #01f3b3;
+    --accent-bg: rgba(1, 243, 179, 0.15);
+    --accent-border: rgba(1, 243, 179, 0.55);
+    --shadow: rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  font-family: var(--sans);
+  color: var(--text);
+  background: var(--bg);
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* La cabecera es la portada de la pieza: antes era un h1 de 18px y poco más.
+   Ahora el año va en la misma monoespaciada que el reloj y la ficha —todo
+   aquí es la lectura de un cronómetro—, y el filete menta de debajo lo ata al
+   filete de la línea de tiempo. */
+.topbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 16px 20px 15px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  /* Hilo menta a lo ancho: separa cabecera y mapa con el color de marca en vez
+     de con una raya gris más. */
+  box-shadow: inset 0 -3px 0 -1px var(--menta);
+  z-index: 10;
+}
+
+/* Ocupa todo el ancho que deja la mosca: el titular y la entradilla corren de
+   lado a lado en vez de quedarse en una columna estrecha a la izquierda. */
+.topbar__text {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Antetítulo: desde dónde se cuentan las horas. Es el único dato que el lector
+   necesita antes del titular; el recuento de ciudades ya lo lleva el contador
+   de la línea de tiempo y repetirlo aquí era decir dos veces lo mismo. */
+.kicker {
+  margin: 0 0 5px;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.titulo {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 9px;
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.7px;
+}
+
+/* El año es la cifra de la que va todo: va en monoespaciada, un punto más
+   grande, y sobre el menta corporativo. */
+.titulo__anio {
+  padding: 1px 8px 2px;
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, monospace;
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  font-variant-numeric: tabular-nums;
+  color: #0b2e25;
+  background: var(--menta);
+}
+
+.subtitle {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+/* La mosca va sobre plaquita blanca en oscuro: el logotipo es negro con los
+   checks en menta, y un invert() dejaría el menta en rosa. */
+.topbar__mosca {
+  flex: none;
+  height: 26px;
+  width: auto;
+}
+
+@media (prefers-color-scheme: dark) {
+  .topbar__mosca {
+    padding: 5px 7px;
+    background: #fff;
+  }
+}
+
+@media (max-width: 560px) {
+  .topbar {
+    padding: 12px 14px;
+    gap: 12px;
+  }
+
+  /* La referencia baja a hacer de subtítulo, debajo del titular: en una
+     pantalla estrecha el antetítulo en versalitas le roba sitio al titular,
+     que es lo que tiene que leerse primero. */
+  .topbar__text {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .titulo {
+    order: 1;
+    font-size: 20px;
+    gap: 7px;
+  }
+
+  .titulo__anio {
+    font-size: 21px;
+  }
+
+  .kicker {
+    order: 2;
+    margin: 5px 0 0;
+  }
+
+  /* Deja de ser una etiqueta de antetítulo y pasa a leerse como una frase. */
+  .kicker__ref {
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--text-secondary);
+  }
+
+  .topbar__mosca {
+    height: 18px;
+  }
+
+  .subtitle {
+    order: 3;
+    display: none; /* en móvil el mapa manda; la explicación está en el rótulo */
+  }
+}
+
+.formula {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+main#map {
+  flex: 1;
+  position: relative;
+  background: var(--bg);
+}
+
+.maplibregl-map {
+  background: var(--bg);
+  font-family: var(--sans);
+}
+
+.maplibregl-ctrl-group {
+  border-radius: 0;
+  box-shadow: var(--shadow);
+}
+
+.maplibregl-ctrl-group button {
+  border-radius: 0 !important;
+}
+
+/* todos los controles flotantes del mapa son cuadrados, sin radio de borde */
+
+/* buscador: calles y portales del callejero del IGN (CartoCiudad) + índice
+   local de municipios, en dos bloques con cabecera */
+/* Los controles van en una sola columna apilada en vez de posicionados uno a
+   uno: con tres piezas (vistas, buscador y umbral) encadenar offsets fijos
+   (top: 16px, top: 70px…) se rompe en cuanto una cambia de alto, y la del
+   umbral crece al envolver su texto de ayuda. */
+.panel-controls {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 820;
+  width: 268px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+/* Conmutador de vista: qué variable se pinta */
+.vistas {
+  display: flex;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.vista-btn {
+  flex: 1;
+  padding: 10px 8px;
+  font-family: var(--sans);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  color: var(--text-muted);
+  background: transparent;
+  border: 0;
+  border-right: 1px solid var(--border);
+  cursor: pointer;
+  transition: color 0.12s ease, background 0.12s ease;
+}
+
+.vista-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.vista-btn:last-child {
+  border-right: 0;
+}
+
+.vista-btn:hover {
+  color: var(--text);
+}
+
+.vista-btn.is-active {
+  color: var(--text);
+  font-weight: 600;
+  background: var(--accent-bg);
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+.vista-btn:not(.is-active):hover {
+  color: var(--text);
+  background: rgba(127, 127, 127, 0.07);
+}
+
+.geocoder {
+  position: relative;
+  min-width: 0;
+}
+
+
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+
+
+
+
+
+
+
+
+.geocoder__input {
+  width: 100%;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0;
+  box-shadow: var(--shadow);
+  outline: none;
+}
+
+.geocoder__input:focus {
+  border-color: var(--accent-border);
+}
+
+.geocoder__results {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 320px;
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: none;
+  box-shadow: var(--shadow);
+  display: none;
+}
+
+.geocoder__results.is-open {
+  display: block;
+}
+
+.geocoder__result {
+  padding: 8px 12px;
+  font-size: 13px;
+  cursor: pointer;
+  border-bottom: 1px solid var(--border);
+}
+
+.geocoder__result:last-child {
+  border-bottom: none;
+}
+
+.geocoder__result:hover,
+.geocoder__result.is-active {
+  background: var(--accent-bg);
+}
+
+.geocoder__result .muni {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.geocoder__result .prov {
+  color: var(--text-muted);
+  margin-left: 6px;
+}
+
+/* Cabecera de bloque: "Direcciones" (el callejero del IGN) y "Municipios" (el
+   índice local). Existe porque las dos fuentes responden a velocidades muy
+   distintas —una es un fetch y la otra un filtro en memoria— y sin el rótulo la
+   lista parece una sola cosa que se reordena sola. No es pulsable. */
+.geocoder__grupo {
+  padding: 7px 12px 4px;
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+/* "Buscando en el callejero…", "El callejero del IGN no responde", "Sin
+   resultados". Ocupa el sitio del bloque de direcciones mientras llega la
+   respuesta para que la lista no dé un salto bajo el cursor. */
+.geocoder__estado {
+  padding: 8px 12px;
+  font-size: 12px;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+}
+
+.geocoder__estado:last-child,
+.geocoder__grupo:last-child {
+  border-bottom: none;
+}
+
+/* Una dirección necesita dos líneas: la vía y el portal arriba, el municipio y
+   la provincia debajo. Puestas en la misma línea, "Calle de la Constitución 1"
+   y "Sevilla · Sevilla" no caben en los 268px del panel. */
+.geocoder__result .muni {
+  display: block;
+}
+
+.geocoder__result .prov {
+  display: block;
+  margin-left: 0;
+  margin-top: 1px;
+  font-size: 11.5px;
+}
+
+/* El resultado pulsado se queda esperando la segunda llamada (`find`, la que
+   trae las coordenadas): tiene que verse que se ha registrado el clic. */
+.geocoder__result.is-cargando {
+  opacity: 0.55;
+  cursor: progress;
+}
+
+.geocoder__aviso {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+/* popups de municipio: tarjeta cuadrada, sin la flecha triangular por defecto */
+.maplibregl-popup-tip {
+  display: none;
+}
+
+/* El filete de 3px de la cabecera lleva **el color del partido más votado** en
+   esa sección, que lo pone `map.js` en `--filete-popup` al abrir el popup. Es
+   el mismo color con el que está pintado el polígono que acabas de pulsar, así
+   que la tarjeta y el mapa dicen lo mismo sin que haya que leer nada. El teal
+   corporativo es el respaldo para cuando no hay ganador que enseñar (sección
+   sin datos), y entonces va el gris de "sin datos". */
+.maplibregl-popup-content {
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 0;
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--filete-popup, var(--brand));
+  box-shadow: var(--shadow);
+  padding: 0;
+  font-family: var(--sans);
+}
+
+.maplibregl-popup-close-button {
+  color: var(--text-muted);
+  font-size: 18px;
+  line-height: 1;
+  width: 26px;
+  height: 26px;
+  border-radius: 0;
+}
+
+.maplibregl-popup-close-button:hover {
+  background: var(--accent-bg);
+  color: var(--text);
+}
+
+.popup {
+  padding: 14px 16px;
+}
+
+.popup__title {
+  margin: 0 0 2px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.1px;
+  padding-right: 18px;
+}
+
+.popup__subtitle {
+  margin: 0 0 10px;
+  font-size: 11px;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* Participación, censo y votos válidos. **Una sola línea, encima de la
+   primera**, que es la frontera entre "quién ha ganado aquí" y "los datos de
+   la sección". Antes cada fila llevaba la suya: con el carril de las barras y
+   las cabeceras de tabla salían nueve rayas grises horizontales en una tarjeta
+   de 280 px, y la retícula pesaba más que las cifras. El contraste entre la
+   etiqueta recesiva y el número en negrita ya separa una fila de la siguiente;
+   lo que hacía falta marcar era el cambio de tipo de contenido, y eso es una
+   raya, no tres. */
+.popup__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  font-size: 13px;
+  padding: 5px 0;
+}
+
+.popup__row:first-of-type {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.popup__row span:first-child {
+  color: var(--text-secondary);
+}
+
+.popup__row span:last-child {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+/* leyenda del mapa (escala de color) */
+.legend {
+  position: absolute;
+  bottom: 24px;
+  left: 16px;
+  z-index: 500;
+  padding: 10px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0;
+  box-shadow: var(--shadow);
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.legend__title {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin: 0 0 6px;
+}
+
+.legend__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 1px 0;
+}
+
+.legend__swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 0;
+  flex: none;
+}
+
+/* La muestra de un partido es su rampa de intensidad, no un color plano: cuatro
+   celdas de más pálido a más pleno, separadas por 2px del fondo del panel para
+   que se lean como cuatro pasos y no como un degradado continuo —son tramos,
+   y un degradado prometería una escala sin escalones—. Ocupa el ancho de
+   cuatro muestras: cabe de sobra en los 230px del panel junto a las siglas y
+   el recuento. */
+.legend__swatch--rampa {
+  display: flex;
+  gap: 2px;
+  width: 58px;
+}
+
+.legend__swatch--rampa i {
+  flex: 1;
+  min-width: 0;
+}
+
+.legend__escala {
+  margin: 0 0 4px;
+  font-size: 9.5px;
+  line-height: 1.3;
+  color: var(--text-muted);
+}
+
+/* botones para desplegar buscador/filtro y leyenda en móvil; en escritorio
+   los paneles están siempre visibles y estos botones no se muestran */
+.mobile-toggles {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .panel-controls {
+    width: calc(100% - 32px);
+  }
+  .mobile-toggles {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+    width: 100%;
+  }
+
+  .toggle-btn {
+    flex: 1;
+    padding: 8px 6px;
+    font: inherit;
+    font-size: 12px;
+    font-family: var(--sans);
+    color: var(--text-secondary);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0;
+    cursor: pointer;
+  }
+
+  .toggle-btn.is-active {
+    color: var(--text);
+    border-color: var(--accent-border);
+    background: var(--accent-bg);
+  }
+
+  /* paneles colapsados por defecto: solo quedan los botones de arriba */
+  body.controls-collapsed .geocoder {
+    display: none;
+  }
+  body.legend-collapsed .legend {
+    display: none;
+  }
+}
+
+/* --- Vista por sección: piezas nuevas ----------------------------------- */
+
+/* Fuerzas del popup: sigla + porcentaje y, debajo, una barra fina. La barra
+   es codificación secundaria del dato que ya dice el número — con colores de
+   partido que no podemos elegir, cuanta más redundancia, mejor se lee. */
+/* Sin raya debajo: la de la cabecera de la tabla cae 20 px más abajo y las dos
+   juntas eran dos fronteras para un solo cambio de contenido. El hueco basta. */
+.popup__ganador {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 4px;
+  padding-bottom: 2px;
+}
+
+.popup__ganador-label {
+  font-size: 10.5px;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.popup__ganador-valor {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  text-align: right;
+}
+
+/* Tabla de fuerzas del popup. Rejilla de tres columnas (sigla, % y
+   diferencia) con los números alineados a la derecha y tabulares, para que
+   las cifras de dos secciones distintas se puedan comparar de un vistazo. */
+.popup__tabla {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0 2px;
+}
+
+.popup__tabla thead th {
+  padding: 0 0 5px;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  text-align: right;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.popup__tabla thead th:first-child {
+  text-align: left;
+}
+
+.popup__tabla tbody th {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 0 0;
+  font-size: 12.5px;
+  font-weight: 500;
+  text-align: left;
+}
+
+.popup__tabla tbody td {
+  padding: 7px 0 0 10px;
+  font-size: 12.5px;
+  text-align: right;
+  vertical-align: baseline;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.popup__swatch {
+  width: 9px;
+  height: 9px;
+  flex: none;
+}
+
+.popup__swatch--grande {
+  width: 11px;
+  height: 11px;
+  display: inline-block;
+  vertical-align: baseline;
+}
+
+.popup__siglas {
+  min-width: 0;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.popup__pct {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.popup__dif {
+  color: var(--text-secondary);
+}
+
+/* La barra ocupa su propia fila para no competir con las cifras por el ancho */
+.popup__fila-barra td {
+  padding: 4px 0 0;
+}
+
+/* **El carril va transparente, no gris.** Era el peor de los grises del popup
+   y no por su tono: con un partido al 5 %, el 95 % restante del carril es una
+   raya gris que cruza la tarjeta de lado a lado, justo debajo de su fila — se
+   lee como un separador de contenido y no lo es. Y el carril tampoco aporta
+   nada: la referencia del 100 % es el ancho de la tarjeta, que ya está ahí.
+   Sin él solo se ve el trozo de color, que es el dato. */
+.popup__barra {
+  height: 3px;
+  background: transparent;
+}
+
+.popup__barra i {
+  display: block;
+  height: 100%;
+}
+
+/* Deltas: el signo y el color dicen lo mismo, a propósito — el color solo no
+   vale (daltonismo) y el signo solo se lee peor de un vistazo. */
+.delta {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.delta--sube {
+  color: #0e8162;
+}
+
+.delta--baja {
+  color: #c0392b;
+}
+
+.delta--igual,
+.delta--nd {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+@media (prefers-color-scheme: dark) {
+  .delta--sube {
+    color: #35d6a6;
+  }
+  .delta--baja {
+    color: #ff7b6b;
+  }
+}
+
+/* Vuelco de la sección respecto a la convocatoria anterior.
+
+   **En prosa, no en recuadro.** Iba en una caja de fondo teal claro con un
+   filete de 2px a la izquierda, que es el tic de interfaz generada que el
+   AGENTS.md prohíbe expresamente — y encima añadía un cuarto bloque con borde
+   a una tarjeta que ya tenía demasiadas rayas. Ahora las dos variantes son una
+   línea de texto: el vuelco en tinta plena porque es el hallazgo, y el
+   "también fue el más votado" recesivo porque es la confirmación de lo que ya
+   dice la fila de arriba. La diferencia de peso hace el trabajo que hacía la
+   caja. El `<strong>` del nombre del partido lo pone el HTML del popup. */
+.popup__vuelco,
+.popup__mantiene {
+  margin: 7px 0 0;
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.popup__vuelco {
+  color: var(--text);
+}
+
+.popup__mantiene {
+  color: var(--text-muted);
+}
+
+.popup__vacio {
+  margin: 10px 0;
+  font-size: 12.5px;
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+.popup__pie {
+  margin: 12px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  font-size: 10.5px;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+/* Leyenda: la etiqueta manda y el recuento de secciones va recesivo */
+.legend {
+  max-width: 230px;
+}
+
+.legend__label {
+  flex: 1;
+  min-width: 0;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.legend__extra {
+  flex: none;
+  font-size: 10.5px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.legend__note {
+  margin: 8px 0 0;
+  padding-top: 7px;
+  border-top: 1px solid var(--border);
+  font-size: 10px;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+@media (max-width: 640px) {
+  .legend {
+    max-width: calc(100% - 32px);
+  }
+}
+
+/* --- Aviso de datos simulados ------------------------------------------- */
+/* Franja fija bajo la cabecera. No es un toast que se cierra ni un
+   paréntesis en la leyenda: mientras el mapa pinte cifras inventadas, tiene
+   que decirlo donde no se pueda pasar por alto. */
+/* --- Faldón de datos simulados ------------------------------------------ */
+/* Ámbar porque es una advertencia de verdad: hay números en pantalla que no
+   son resultados. Es el único caso que se lleva este faldón — "aún no hay
+   datos" no lo usa, porque ahí no hay ninguna cifra que nadie pueda tomar por
+   buena y el gris del mapa ya lo dice. */
+.aviso {
+  flex: none;
+  padding: 8px 20px;
+  font-size: 12px;
+  line-height: 1.4;
+  z-index: 9;
+  color: #7a3e00;
+  background: #fff4d6;
+  border-bottom: 1px solid #e8c877;
+}
+
+.aviso strong {
+  letter-spacing: 0.2px;
+  text-transform: uppercase;
+  font-size: 11px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .aviso {
+    color: #ffd79a;
+    background: #3a2a06;
+    border-bottom-color: #6b5312;
+  }
+}
+
+/* --- Filas de dato suelto del popup ------------------------------------- */
+.popup__row-valor {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+}
+
+@media (max-width: 640px) {
+  .aviso {
+    padding: 7px 14px;
+    font-size: 11px;
+  }
+}
+
+/* --- Conmutador de convocatoria ----------------------------------------- */
+/* Separado del conmutador de vista a propósito: son dos ejes distintos (qué
+   año y qué variable) y mezclarlos en una sola fila de cuatro botones haría
+   creer que son excluyentes entre sí. */
+.conmutador {
+  display: flex;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.conv-btn {
+  flex: 1;
+  padding: 9px 8px;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  color: var(--text-muted);
+  background: transparent;
+  border: 0;
+  border-right: 1px solid var(--border);
+  cursor: pointer;
+  transition: color 0.12s ease, background 0.12s ease;
+}
+
+.conv-btn:last-child {
+  border-right: 0;
+}
+
+.conv-btn:not(.is-active):hover {
+  color: var(--text);
+  background: rgba(127, 127, 127, 0.07);
+}
+
+.conv-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.conv-btn.is-active {
+  color: #04150f;
+  background: var(--brand);
+}
+
+@media (prefers-color-scheme: dark) {
+  .conv-btn.is-active {
+    color: #04150f;
+  }
+}
+
+.popup__pie--simulado {
+  color: #8a5a00;
+}
+
+@media (prefers-color-scheme: dark) {
+  .popup__pie--simulado {
+    color: #ffd79a;
+  }
+}
+
+/* ===========================================================================
+   LÍNEA DE TIEMPO DEL AÑO NUEVO
+
+   Dos estados y dos colores: menta corporativa = ya está en el año nuevo,
+   grafito = aún no. No hay un tercero, así que no hay un tercer color.
+
+   La tarjeta va abajo y a todo el ancho porque el eje que recorre es el
+   tiempo, y el tiempo se lee en horizontal: el slider y la ola de puntos que
+   cruza el mapa de este a oeste apuntan en la misma dirección. En la columna
+   izquierda (donde estaban los controles del mapa electoral) el gesto de
+   arrastrar iría en vertical y no se parecería a nada de lo que pasa arriba.
+   =========================================================================== */
+
+:root {
+  --menta: #01f3b3;
+  --grafito: #494949;
+  /* El menta puro sobre blanco no tiene contraste para texto: para rótulos se
+     usa el verde oscurecido que ya trae --accent, y el menta queda para
+     rellenos y marcas, donde funciona. */
+  --eje-pendiente: rgba(73, 73, 73, 0.3);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --eje-pendiente: rgba(255, 255, 255, 0.22);
+  }
+}
+
+.tiempo {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 820;
+  max-width: 580px;
+  margin: 0 auto;
+  padding: 14px 18px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  /* Filete menta arriba: el mismo recurso que usa la ficha de ciudad, para que
+     tarjeta y popup se lean como la misma familia. */
+  border-top: 3px solid var(--menta);
+  box-shadow: var(--shadow);
+}
+
+/* --- cabecera: reloj y contador --- */
+
+.tiempo__cabecera {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.tiempo__play {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  line-height: 1;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+
+.tiempo__play:hover {
+  border-color: var(--accent-border);
+  background: var(--accent-bg);
+}
+
+.tiempo__play:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.tiempo__reloj {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+/* Monoespaciada y tabular: es la lectura de un instrumento, y sin anchura fija
+   el reloj baila a cada paso de la animación. */
+.tiempo__hora {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, monospace;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -1px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tiempo__contexto {
+  font-size: 11px;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.tiempo__contador {
+  margin: 0 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+  text-align: right;
+}
+
+.tiempo__contador strong {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, monospace;
+  font-size: 20px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+
+.tiempo__contador span {
+  font-size: 11px;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* --- el eje: la pista lleva el dato encima ---
+   Una marca por instante de llegada, con la altura según cuántas ciudades
+   entran en él. Así el eje enseña el atasco de las 17:00 (22 ciudades de
+   China y el sudeste asiático) y los huecos de tres horas sin nadie, que es
+   justo lo que el mapa cuenta. */
+
+.eje {
+  --avance: 0%;
+  position: relative;
+  height: 46px;
+  margin: 12px 0 2px;
+}
+
+.eje__marcas {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 22px;
+  height: 20px;
+}
+
+.eje__marca {
+  position: absolute;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--eje-pendiente);
+  transition: background 160ms ease;
+}
+
+.eje__marca.is-pasada {
+  background: var(--menta);
+}
+
+/* La medianoche de España: la referencia desde la que se lee todo. Cruza el
+   eje entero porque no es un instante más de la serie, es el origen. */
+.eje__espana {
+  position: absolute;
+  bottom: -8px;
+  top: -4px;
+  width: 1px;
+  margin-left: -0.5px;
+  background: var(--grafito);
+}
+
+@media (prefers-color-scheme: dark) {
+  .eje__espana {
+    background: var(--text-secondary);
+  }
+}
+
+.eje__espana-texto {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding-bottom: 2px;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--text-secondary);
+}
+
+.eje__slider {
+  -webkit-appearance: none;
+  appearance: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 12px;
+  width: 100%;
+  height: 20px;
+  margin: 0;
+  background: none;
+  cursor: pointer;
+}
+
+/* El tramo recorrido va en menta y el pendiente en grafito, igual que los
+   puntos del mapa: el slider dice lo mismo que el mapa, no otra cosa. */
+.eje__slider::-webkit-slider-runnable-track {
+  height: 2px;
+  background: linear-gradient(
+    to right,
+    var(--menta) var(--avance),
+    var(--eje-pendiente) var(--avance)
+  );
+}
+
+.eje__slider::-moz-range-track {
+  height: 2px;
+  background: linear-gradient(
+    to right,
+    var(--menta) var(--avance),
+    var(--eje-pendiente) var(--avance)
+  );
+}
+
+.eje__slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 4px;
+  height: 22px;
+  margin-top: -10px;
+  background: var(--text);
+  border: 0;
+}
+
+.eje__slider::-moz-range-thumb {
+  width: 4px;
+  height: 22px;
+  border: 0;
+  border-radius: 0;
+  background: var(--text);
+}
+
+.eje__slider:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.eje__extremos {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, monospace;
+  font-size: 10px;
+  letter-spacing: 0.3px;
+  color: var(--text-muted);
+}
+
+/* --- rótulo y velocidad --- */
+
+.tiempo__rotulo {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--text-secondary);
+  /* Dos líneas reservadas: el texto cambia de largo en cada instante y sin
+     esto la tarjeta da saltos de alto durante la animación. */
+  min-height: 2.7em;
+}
+
+.tiempo__rotulo strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.tiempo__velocidad {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.tiempo__velocidad-label {
+  margin-right: auto;
+  font-size: 11px;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.vel-btn {
+  padding: 4px 10px;
+  font-family: inherit;
+  font-size: 12px;
+  color: var(--text-secondary);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.vel-btn:hover {
+  border-color: var(--accent-border);
+  color: var(--text);
+}
+
+.vel-btn.is-active {
+  color: var(--text);
+  font-weight: 600;
+  background: var(--accent-bg);
+  border-color: var(--accent-border);
+}
+
+.vel-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* --- ficha de ciudad (clic) ---
+   El protagonista de la tarjeta es la hora a la que esa ciudad entra en el año
+   nuevo, en la misma monoespaciada que el reloj de la línea de tiempo: la
+   ficha y el reloj hablan de lo mismo, así que se escriben igual. El resto de
+   datos van debajo en gris, sin competir. */
+
+.ficha .maplibregl-popup-content {
+  padding: 14px 16px 12px;
+  border-top: 3px solid var(--menta);
+}
+
+.ficha__cabecera {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding-right: 18px; /* hueco para la X de cerrar */
+}
+
+.ficha__ciudad {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+}
+
+.ficha__pais {
+  flex: none;
+  padding: 2px 5px;
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, monospace;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  color: #fff;
+  background: var(--grafito);
+}
+
+.ficha__alias {
+  margin: 3px 0 0;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* Cambia con el slider: la misma ciudad dice una cosa u otra según dónde esté
+   el reloj, que es lo que ata la ficha a la animación. */
+.ficha__estado {
+  display: inline-block;
+  margin: 10px 0 0;
+  padding: 2px 7px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
+.ficha__estado.is-dentro {
+  color: #0b2e25;
+  background: var(--menta);
+  border-color: var(--menta);
+}
+
+.ficha__hora {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 8px 0 0;
+}
+
+.ficha__hora-cifra {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, monospace;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -1.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ficha__hora-dia {
+  font-size: 11px;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.ficha__delta {
+  margin: 6px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.ficha__datos {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 12px;
+  margin: 12px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+}
+
+.ficha__datos dt {
+  color: var(--text-muted);
+}
+
+.ficha__datos dd {
+  margin: 0;
+  text-align: right;
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- globo del hover ---
+   Lo justo para comparar dos ciudades sin clicar: a qué hora entra, cuál es y
+   cuánto se lleva con España. Fondo grafito para que no se confunda con la
+   ficha, que es la que lleva el detalle. */
+
+.globo .maplibregl-popup-content {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 7px 11px;
+  background: var(--grafito);
+  border: 0;
+  border-top: 0;
+  box-shadow: var(--shadow);
+}
+
+.globo .maplibregl-popup-tip {
+  display: none;
+}
+
+.globo__hora {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, monospace;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--menta);
+}
+
+.globo__ciudad {
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.globo__delta {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, monospace;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+@media (max-width: 560px) {
+  .tiempo {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    padding: 12px 14px 10px;
+  }
+
+  .tiempo__contador {
+    display: none; /* el rótulo ya dice lo que pasa; el ancho manda */
+  }
+}

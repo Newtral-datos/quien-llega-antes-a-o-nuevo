@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quién llega antes al Año Nuevo</title>
+    <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@3/dist/maplibre-gl.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar__text">
+        <!-- Antetítulo arriba en escritorio; en móvil baja a hacer de
+             subtítulo, debajo del titular. -->
+        <p class="kicker">
+          <span class="kicker__ref">Referencia: hora peninsular española</span>
+        </p>
+        <h1 class="titulo">
+          Quién llega antes a
+          <span id="titulo-anio" class="titulo__anio">2027</span>
+        </h1>
+        <p class="subtitle">
+          La medianoche tarda <strong>25 horas</strong> en dar la vuelta al mundo,
+          de Kiritimati a Niue. Recorre el mapa de este a oeste; la zona en
+          sombra es la noche real en ese instante.
+        </p>
+      </div>
+      <img src="mosca_negra.png" alt="Newtral" class="topbar__mosca" />
+    </header>
+
+    <main id="map">
+      <!-- La línea de tiempo. El reloj marca la hora en España, no la local de
+           cada ciudad: toda la lectura del mapa es "mientras aquí son las X".
+           Las marcas del eje y la línea de la medianoche española las dibuja
+           map.js a partir de datos/meta.json. -->
+      <div class="tiempo">
+        <div class="tiempo__cabecera">
+          <button id="play" class="tiempo__play" type="button" aria-label="Pausar">
+            <span aria-hidden="true">❚❚</span>
+          </button>
+
+          <p class="tiempo__reloj">
+            <span id="reloj-hora" class="tiempo__hora">16:00</span>
+            <span class="tiempo__contexto">
+              <span id="reloj-dia">31 dic</span> en España
+            </span>
+          </p>
+
+          <p id="contador" class="tiempo__contador"></p>
+        </div>
+
+        <div class="eje">
+          <label class="sr-only" for="slider">Hora en España</label>
+          <!-- Las marcas van detrás del input: son el dato (cuántas ciudades
+               entran en cada instante), el input es el mando. -->
+          <div id="eje-marcas" class="eje__marcas" aria-hidden="true"></div>
+          <input id="slider" class="eje__slider" type="range" />
+          <div class="eje__extremos" aria-hidden="true">
+            <span id="eje-inicio"></span>
+            <span id="eje-fin"></span>
+          </div>
+        </div>
+
+        <p id="rotulo" class="tiempo__rotulo"></p>
+
+        <div class="tiempo__velocidad" role="group" aria-label="Velocidad de la animación">
+          <span class="tiempo__velocidad-label">Velocidad</span>
+          <button class="vel-btn" type="button" data-vel="lenta">Lenta</button>
+          <button class="vel-btn is-active" type="button" data-vel="normal">Normal</button>
+          <button class="vel-btn" type="button" data-vel="rapida">Rápida</button>
+        </div>
+      </div>
+    </main>
+
+    <script src="https://unpkg.com/pmtiles@3/dist/pmtiles.js"></script>
+    <script src="https://unpkg.com/maplibre-gl@3/dist/maplibre-gl.js"></script>
+    <script src="map.js"></script>
+  </body>
+</html>
