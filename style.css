@@ -1347,10 +1347,13 @@ main#map {
   border-color: var(--menta);
 }
 
+/* La cifra y su pie van apilados, no en línea: juntos al baseline sumaban más
+   de los 204 px útiles de la ficha, el pie se partía en dos y quedaba colgando
+   del número. Apilados caben de sobra y el número manda solo. */
 .ficha__hora {
   display: flex;
-  align-items: baseline;
-  gap: 7px;
+  flex-direction: column;
+  gap: 3px;
   margin: 7px 0 0;
 }
 

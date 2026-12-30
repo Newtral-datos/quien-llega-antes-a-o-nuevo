@@ -300,16 +300,6 @@ function controles(map) {
 
 const POPUP_OPTIONS = { closeButton: true, maxWidth: "228px", className: "ficha" };
 
-// En qué puesto entra esta ciudad: cuántas han entrado ya cuando le toca. Es la
-// cifra que contesta a la pregunta del mapa ("¿quién llega antes?"), así que va
-// en la ficha y no un dato de población que aquí no pinta nada.
-function puesto(min) {
-  const antes = cuantas(min - 1);
-  const empatan = meta.instantes.find((i) => i.t === min).ciudades.length;
-  if (empatan > 1) return `de la ${antes + 1}.ª a la ${antes + empatan}.ª`;
-  return `${antes + 1}.ª`;
-}
-
 // Comparación con España, que es el eje de lectura de todo el mapa.
 function respectoAEspana(min) {
   if (min === 0) return "a la vez que España";
@@ -342,7 +332,6 @@ function popupHtml(p) {
     </p>
     <p class="ficha__delta">${respectoAEspana(min)}</p>
     <dl class="ficha__datos">
-      <dt>Puesto</dt><dd>${puesto(min)} de ${meta.total}</dd>
       <dt>Huso</dt><dd>${p.huso_horario}</dd>
       <dt>UTC</dt><dd>${p.gmt}</dd>
     </dl>
