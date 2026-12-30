@@ -69,10 +69,20 @@ function duracion(min) {
   return m ? `${h} h ${m} min` : `${h} h`;
 }
 
-const lista = (nombres) =>
-  nombres.length <= 2
+// En móvil la lista se corta a tres nombres y el resto va en un recuento. A las
+// 17:00 entran 22 ciudades de golpe: enteras son seis líneas de rótulo, y la
+// tarjeta crece justo en el momento en que más mapa hay que ver.
+const TOPE_NOMBRES = esMovil ? 3 : Infinity;
+
+const lista = (nombres) => {
+  if (nombres.length > TOPE_NOMBRES) {
+    const restantes = nombres.length - TOPE_NOMBRES;
+    return `${nombres.slice(0, TOPE_NOMBRES).join(", ")} y ${restantes} más`;
+  }
+  return nombres.length <= 2
     ? nombres.join(" y ")
     : `${nombres.slice(0, -1).join(", ")} y ${nombres[nombres.length - 1]}`;
+};
 
 // --- estado del reloj --------------------------------------------------------
 
@@ -476,6 +486,19 @@ async function main() {
   map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "bottom-right");
   tooltip(map);
 
+  // La tarjeta del tiempo flota encima del mapa, así que en móvil —y sobre todo
+  // embebido, donde el alto útil son 430 px— se le dice a la cámara que ese
+  // trozo de abajo no cuenta: el mundo se centra en lo que queda a la vista en
+  // vez de quedarse medio tapado. Es padding de cámara, no CSS: la tarjeta
+  // sigue donde estaba, lo que se mueve es el mapa.
+  function apartarDeLaTarjeta(mapa) {
+    if (!esMovil) return;
+    const tarjeta = document.querySelector(".tiempo");
+    if (!tarjeta) return;
+    const alto = tarjeta.offsetHeight + 8; // +8: lo que separa la tarjeta del borde
+    mapa.setPadding({ top: 0, right: 0, bottom: alto, left: 0 });
+  }
+
   map.on("click", "ciudades-punto", (e) => {
     const f = e.features[0];
     new maplibregl.Popup(POPUP_OPTIONS)
@@ -490,6 +513,7 @@ async function main() {
     dibujarEje();
     controles(map);
     aplicar(map);
+    apartarDeLaTarjeta(map);
     // Arranca solo porque la animación *es* el contenido; quien haya pedido no
     // tener animaciones se queda en el primer fotograma y mueve el slider.
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {

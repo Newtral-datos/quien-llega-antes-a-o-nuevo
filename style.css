@@ -1513,15 +1513,19 @@ main#map {
     min-height: 2.3em;
   }
 
+  /* Ajustados para que los tres quepan al lado del reloj en 345 px, que es el
+     ancho del embed: con 10,5 px y más padding se quedaban a 14 px del borde. */
   .vel-btn {
-    padding: 3px 7px;
-    font-size: 10.5px;
+    padding: 3px 6px;
+    font-size: 10px;
   }
 }
 
-/* Por debajo de ~350 px el reloj y los tres botones ya no caben en la misma
-   fila, así que la velocidad vuelve a bajar a su propia línea. */
-@media (max-width: 349px) {
+/* Suelo del apaño de arriba: por debajo de ~330 px el reloj y los tres botones
+   ya no caben en la misma fila y la velocidad vuelve a su propia línea. El
+   corte va aquí y no en 350 porque el embed de la web mide 345 px de ancho:
+   con el listón más alto se quedaba fuera justo el caso que importa. */
+@media (max-width: 329px) {
   .tiempo {
     display: block;
   }
