@@ -93,8 +93,8 @@ body {
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
-  gap: 9px;
-  font-size: 25px;
+  gap: 8px;
+  font-size: 22px;
   font-weight: 600;
   line-height: 1.05;
   letter-spacing: -0.7px;
@@ -105,7 +105,7 @@ body {
 .titulo__anio {
   padding: 1px 8px 2px;
   font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, monospace;
-  font-size: 27px;
+  font-size: 24px;
   font-weight: 700;
   letter-spacing: -1px;
   font-variant-numeric: tabular-nums;
@@ -114,9 +114,9 @@ body {
 }
 
 .subtitle {
-  margin: 6px 0 0;
-  font-size: 13px;
-  line-height: 1.45;
+  margin: 5px 0 0;
+  font-size: 12px;
+  line-height: 1.4;
   color: var(--text-secondary);
 }
 
@@ -151,22 +151,25 @@ body {
 
   .titulo {
     order: 1;
-    font-size: 20px;
-    gap: 7px;
+    font-size: 17px;
+    gap: 6px;
+    letter-spacing: -0.5px;
   }
 
   .titulo__anio {
-    font-size: 21px;
+    padding: 1px 6px 2px;
+    font-size: 18px;
+    letter-spacing: -0.7px;
   }
 
   .kicker {
     order: 2;
-    margin: 5px 0 0;
+    margin: 4px 0 0;
   }
 
   /* Deja de ser una etiqueta de antetítulo y pasa a leerse como una frase. */
   .kicker__ref {
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 400;
     letter-spacing: 0;
     text-transform: none;
@@ -1282,7 +1285,7 @@ main#map {
    datos van debajo en gris, sin competir. */
 
 .ficha .maplibregl-popup-content {
-  padding: 14px 16px 12px;
+  padding: 11px 13px 10px;
   border-top: 3px solid var(--menta);
 }
 
@@ -1296,24 +1299,24 @@ main#map {
 
 .ficha__ciudad {
   margin: 0;
-  font-size: 17px;
+  font-size: 15px;
   font-weight: 600;
   letter-spacing: -0.3px;
 }
 
 .ficha__pais {
   flex: none;
-  padding: 2px 5px;
+  padding: 1px 5px 2px;
   font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, monospace;
-  font-size: 10px;
-  letter-spacing: 0.5px;
+  font-size: 9.5px;
+  letter-spacing: 0.4px;
   color: #fff;
   background: var(--grafito);
 }
 
 .ficha__alias {
-  margin: 3px 0 0;
-  font-size: 11px;
+  margin: 2px 0 0;
+  font-size: 10.5px;
   color: var(--text-muted);
 }
 
@@ -1321,9 +1324,9 @@ main#map {
    el reloj, que es lo que ata la ficha a la animación. */
 .ficha__estado {
   display: inline-block;
-  margin: 10px 0 0;
-  padding: 2px 7px;
-  font-size: 10px;
+  margin: 8px 0 0;
+  padding: 2px 6px;
+  font-size: 9.5px;
   font-weight: 600;
   letter-spacing: 0.6px;
   text-transform: uppercase;
@@ -1340,29 +1343,29 @@ main#map {
 .ficha__hora {
   display: flex;
   align-items: baseline;
-  gap: 8px;
-  margin: 8px 0 0;
+  gap: 7px;
+  margin: 7px 0 0;
 }
 
 .ficha__hora-cifra {
   font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, monospace;
-  font-size: 32px;
+  font-size: 26px;
   font-weight: 600;
   line-height: 1;
-  letter-spacing: -1.5px;
+  letter-spacing: -1.2px;
   font-variant-numeric: tabular-nums;
 }
 
 .ficha__hora-dia {
-  font-size: 11px;
+  font-size: 10px;
   letter-spacing: 0.3px;
   text-transform: uppercase;
   color: var(--text-muted);
 }
 
 .ficha__delta {
-  margin: 6px 0 0;
-  font-size: 13px;
+  margin: 5px 0 0;
+  font-size: 12px;
   font-weight: 600;
   color: var(--accent);
 }
@@ -1370,11 +1373,11 @@ main#map {
 .ficha__datos {
   display: grid;
   grid-template-columns: auto 1fr;
-  gap: 4px 12px;
-  margin: 12px 0 0;
-  padding-top: 10px;
+  gap: 3px 10px;
+  margin: 10px 0 0;
+  padding-top: 8px;
   border-top: 1px solid var(--border);
-  font-size: 12px;
+  font-size: 11px;
 }
 
 .ficha__datos dt {
@@ -1428,15 +1431,72 @@ main#map {
   color: rgba(255, 255, 255, 0.6);
 }
 
+/* En móvil la tarjeta comparte pantalla con el mapa, así que encoge: el mando
+   tiene que caber sin tapar la mitad del mundo. Se recorta todo un escalón
+   (reloj, botón, rótulo, separaciones) sin quitar ningún control. */
 @media (max-width: 560px) {
   .tiempo {
     left: 8px;
     right: 8px;
     bottom: 8px;
-    padding: 12px 14px 10px;
+    padding: 9px 11px 8px;
+    border-top-width: 2px;
   }
 
   .tiempo__contador {
     display: none; /* el rótulo ya dice lo que pasa; el ancho manda */
+  }
+
+  .tiempo__cabecera {
+    gap: 10px;
+  }
+
+  .tiempo__play {
+    width: 32px;
+    height: 32px;
+    font-size: 10px;
+  }
+
+  .tiempo__hora {
+    font-size: 21px;
+    letter-spacing: -0.8px;
+  }
+
+  .tiempo__contexto {
+    font-size: 10px;
+  }
+
+  /* El eje pierde alto por arriba (marcas más bajas), no por el slider: ese
+     tiene que seguir siendo un blanco de 20 px para el dedo. */
+  .eje {
+    height: 40px;
+    margin: 9px 0 2px;
+  }
+
+  .eje__marcas {
+    height: 14px;
+  }
+
+  .tiempo__rotulo {
+    margin-top: 4px;
+    font-size: 12px;
+    /* Sigue reservando dos líneas, pero las de este cuerpo: si se deja la
+       altura de escritorio sobra un hueco en blanco. */
+    min-height: 2.5em;
+  }
+
+  .tiempo__velocidad {
+    margin-top: 5px;
+    padding-top: 7px;
+    gap: 5px;
+  }
+
+  .tiempo__velocidad-label {
+    font-size: 10px;
+  }
+
+  .vel-btn {
+    padding: 3px 8px;
+    font-size: 11px;
   }
 }

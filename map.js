@@ -31,6 +31,15 @@ const VELOCIDADES = { lenta: 420, normal: 220, rapida: 100 };
 // Es lo que dibuja el frente de la ola al avanzar.
 const VENTANA = 45;
 
+// En móvil la ventana es estrecha y la tarjeta del tiempo se come el tercio de
+// abajo: con el zoom de escritorio solo cabe un trozo del mapa y la ola entra y
+// sale de cuadro. Se calcula el zoom al que el ancho del mundo (512 px de
+// tesela × 2^z) cabe justo en la pantalla, que en un móvil normal sale negativo.
+const esMovil = window.matchMedia("(max-width: 560px)").matches;
+const ZOOM_MUNDO = Math.log2(window.innerWidth / 512);
+const ZOOM_INICIAL = esMovil ? Math.max(-1, Math.min(1.4, ZOOM_MUNDO)) : 1.4;
+const ZOOM_MINIMO = esMovil ? ZOOM_INICIAL - 0.3 : 1;
+
 let meta = null;
 let t = 0;
 let velocidad = "normal";
@@ -160,7 +169,11 @@ function dibujarEje() {
   const maximo = Math.max(...meta.instantes.map((i) => i.ciudades.length));
   const marcas = meta.instantes
     .map((i) => {
-      const alto = 5 + 13 * Math.sqrt(i.ciudades.length / maximo);
+      // En móvil el eje es más bajo (ver style.css), así que las marcas se
+      // escalan con él: si no, el pico se sale de su caja.
+      const base = esMovil ? 4 : 5;
+      const escala = esMovil ? 9 : 13;
+      const alto = base + escala * Math.sqrt(i.ciudades.length / maximo);
       return `<span class="eje__marca" style="left:${pct(i.t)}%;height:${alto.toFixed(1)}px"
                 data-t="${i.t}"></span>`;
     })
@@ -275,7 +288,7 @@ function controles(map) {
 
 // --- tarjetas -----------------------------------------------------------------
 
-const POPUP_OPTIONS = { closeButton: true, maxWidth: "260px", className: "ficha" };
+const POPUP_OPTIONS = { closeButton: true, maxWidth: "228px", className: "ficha" };
 
 // En qué puesto entra esta ciudad: cuántas han entrado ya cuando le toca. Es la
 // cifra que contesta a la pregunta del mapa ("¿quién llega antes?"), así que va
@@ -457,8 +470,8 @@ async function main() {
     // primera en entrar. Así la ola cruza el mapa entero de derecha a izquierda
     // sin que se parta nada, y España queda a un tercio del borde.
     center: [42, 15],
-    zoom: 1.4,
-    minZoom: 1,
+    zoom: ZOOM_INICIAL,
+    minZoom: ZOOM_MINIMO,
     maxZoom: 8,
     attributionControl: true,
   });
