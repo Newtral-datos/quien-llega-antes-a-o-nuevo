@@ -1321,12 +1321,6 @@ main#map {
   background: var(--grafito);
 }
 
-.ficha__alias {
-  margin: 2px 0 0;
-  font-size: 10.5px;
-  color: var(--text-muted);
-}
-
 /* Cambia con el slider: la misma ciudad dice una cosa u otra según dónde esté
    el reloj, que es lo que ata la ficha a la animación. */
 .ficha__estado {

@@ -308,12 +308,6 @@ function respectoAEspana(min) {
 
 function popupHtml(p) {
   const min = Number(p.t);
-  // `buscada` es el nombre de la lista de la ONU y `encontrada` el de GeoNames;
-  // el segundo solo se enseña cuando no coinciden, que es cuando importa.
-  const alias =
-    p.encontrada && p.encontrada !== p.buscada
-      ? `<p class="ficha__alias">GeoNames: ${p.encontrada}</p>`
-      : "";
   // El estado depende de dónde esté el reloj, que es lo que ata la ficha al
   // slider: la misma ciudad dice una cosa u otra según el momento.
   const dentro = min <= t;
@@ -322,7 +316,6 @@ function popupHtml(p) {
       <h2 class="ficha__ciudad">${p.buscada}</h2>
       <span class="ficha__pais">${p.pais}</span>
     </div>
-    ${alias}
     <p class="ficha__estado ${dentro ? "is-dentro" : ""}">
       ${dentro ? `Ya en ${meta.anio}` : `Aún en ${meta.anio - 1}`}
     </p>
